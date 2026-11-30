@@ -1,25 +1,101 @@
-const menuButton=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
-menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
-document.getElementById('year').textContent=new Date().getFullYear();
-const mealForm=document.getElementById('meal-form'),results=document.getElementById('results'),mealCards=document.getElementById('meal-cards'),groceryItems=document.getElementById('grocery-items');
-const meals=[
-{name:'Veggie rice bowl',description:'Rice with mixed vegetables, beans, and simple seasoning.',items:['Rice','Mixed vegetables','Beans','Seasoning']},
-{name:'Chickpea tomato curry',description:'Chickpeas simmered with tomato, onion, and curry spices. Serve with rice.',items:['Chickpeas','Tinned tomatoes','Onion','Rice','Curry powder']},
-{name:'Loaded baked potatoes',description:'Baked potatoes topped with beans or leftover vegetables.',items:['Potatoes','Baked beans','Spinach or salad']},
-{name:'Pasta with greens',description:'Pasta tossed with greens, garlic, and a little oil or cheese.',items:['Pasta','Spinach','Garlic','Cheese (optional)']},
-{name:'Egg & veg wraps',description:'Eggs with vegetables wrapped up for a quick meal.',items:['Eggs','Wraps','Peppers','Spinach']},
-{name:'Lentil soup',description:'A filling soup made with lentils, carrots, and stock.',items:['Lentils','Carrots','Onion','Stock']},
-{name:'Chicken tray bake',description:'Chicken and seasonal vegetables roasted together on one tray.',items:['Chicken','Potatoes','Seasonal vegetables']}
+const $ = (id) => document.getElementById(id);
+
+const menuToggle = $("menuToggle");
+const mainNav = $("mainNav");
+menuToggle.addEventListener("click", () => {
+  const open = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+});
+mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  mainNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+}));
+
+$("year").textContent = new Date().getFullYear();
+
+const groceryBase = [
+  {name:"Tomatoes", qty:"4 large", price:2.00},
+  {name:"Spinach", qty:"1 bag", price:1.50},
+  {name:"Bell peppers", qty:"4 count", price:3.00},
+  {name:"Chicken breast", qty:"2 lbs", price:7.00},
+  {name:"Brown rice", qty:"1 bag", price:1.50},
+  {name:"Canned beans", qty:"2 cans", price:2.50},
+  {name:"Oats", qty:"1 container", price:2.50},
+  {name:"Eggs", qty:"1 dozen", price:2.00}
 ];
-mealForm.addEventListener('submit',e=>{e.preventDefault();const selected=[...document.querySelectorAll('.days input:checked')].map(c=>c.value);const days=selected.length?selected:['Mon'];const budget=Number(document.getElementById('budget').value)||0;const supplied=document.getElementById('supplies').value.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);const diet=document.getElementById('allergies').value.trim();const cookTime=document.getElementById('cook-time').value;const style=document.getElementById('style').value;let list=new Map();mealCards.replaceChildren();groceryItems.replaceChildren();const start=Math.floor(Math.random()*meals.length);
-days.forEach((day,i)=>{const m=meals[(start+i)%meals.length];const card=document.createElement('article');card.className='meal-card';const title=document.createElement('h4');title.textContent=`${day} · ${m.name}`;const desc=document.createElement('p');desc.textContent=m.description;card.append(title,desc);mealCards.append(card);m.items.forEach(item=>list.set(item,(list.get(item)||0)+1));});
-[...list.keys()].forEach(item=>{if(supplied.some(have=>item.toLowerCase().includes(have)||have.includes(item.toLowerCase())))list.delete(item);});
-list.forEach((count,item)=>{const li=document.createElement('li');li.textContent=`${item} (for approx. ${count} meal${count>1?'s':''})`;groceryItems.append(li);});
-document.getElementById('result-title').textContent=`Meal ideas for ${days.length} day${days.length===1?'':'s'} · ${style}`;document.getElementById('budget-note').textContent=`Budget entered: £${budget.toFixed(2)} · ${cookTime} cooking time selected. ${diet?`Dietary note: ${diet}. Please check all ingredients and labels carefully.`:'Prices are not live; check local prices before shopping.'}`;
-mealForm.hidden=true;results.hidden=false;document.getElementById('survey-step').classList.remove('current');document.getElementById('plan-step').classList.add('current');document.getElementById('done-step').classList.add('current');results.scrollIntoView({behavior:'smooth',block:'start'});});
-document.getElementById('edit').addEventListener('click',()=>{results.hidden=true;mealForm.hidden=false;document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('current',i===0));mealForm.scrollIntoView({behavior:'smooth',block:'start'});});
-document.getElementById('print').addEventListener('click',()=>window.print());
-document.getElementById('store-search').addEventListener('submit',e=>{e.preventDefault();const place=document.getElementById('postcode').value.trim();const msg=document.getElementById('map-message');if(!place){msg.textContent='Enter a town or postcode first to search.';return;}window.open('https://www.google.com/maps/search/grocery+stores+near+'+encodeURIComponent(place),'_blank','noopener');msg.textContent=`Opened Google Maps grocery search for ${place}.`;});
-const plantAdvice=[{keys:['yellow'],reply:'Yellow leaves can have a few causes. Check soil moisture, drainage, and light. Adjust one factor at a time and watch for changes.'},{keys:['water','watering','dry'],reply:'Check the soil before watering. Many plants prefer the top layer to dry slightly. Water thoroughly, allow excess to drain, and avoid standing water.'},{keys:['light','sun','shade'],reply:'Check the plant’s light requirements. Many herbs and vegetables need several hours of bright light; a sunny windowsill may work indoors.'},{keys:['tomato'],reply:'Tomatoes generally like warmth, plenty of light, consistent watering, and support as they grow. Look for pests or stress on the leaves.'},{keys:['beginner','easy','start'],reply:'Try beginner crops like basil, chives, salad leaves, radishes, or spring onions. Start with one or two containers with drainage holes.'}];
-document.getElementById('plant-form').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('plant-question').value.trim().toLowerCase();const advice=plantAdvice.find(row=>row.keys.some(k=>q.includes(k)));document.getElementById('plant-answer').textContent=advice?advice.reply:'Check watering, light, soil, and drainage first. Include the plant name and describe the issue for more specific starter tips. This helper is not a diagnosis.';});
+let groceries = groceryBase.map(item => ({...item}));
+let budget = 25;
+
+function money(value){ return "£" + value.toFixed(2); }
+function renderGroceries(){
+  const host = $("groceryItems");
+  host.innerHTML = "";
+  groceries.forEach((item,index) => {
+    const row = document.createElement("div");
+    row.className = "grocery-row";
+    row.innerHTML = `<span></span><span></span><span></span><button class="remove-item" aria-label="Remove ${item.name}">×</button>`;
+    row.children[0].textContent = item.name;
+    const qty = document.createElement("input"); qty.value = item.qty; qty.setAttribute("aria-label", item.name + " quantity");
+    qty.addEventListener("change", () => item.qty = qty.value);
+    const price = document.createElement("input"); price.type = "number"; price.min = "0"; price.step = "0.01"; price.value = item.price.toFixed(2); price.setAttribute("aria-label", item.name + " price");
+    price.addEventListener("change", () => { item.price = Math.max(0, Number(price.value)||0); updateTotal(); });
+    row.children[1].replaceWith(qty); row.children[2].replaceWith(price);
+    row.children[3].addEventListener("click", () => { groceries.splice(index,1); renderGroceries(); });
+    host.appendChild(row);
+  });
+  updateTotal();
+}
+function updateTotal(){
+  const total = groceries.reduce((sum,item)=>sum+item.price,0);
+  $("totalCost").textContent = money(total);
+  $("budgetText").textContent = "Your Budget: " + money(budget);
+  $("remainingText").textContent = "Current Total: " + money(total) + (total<=budget ? " ("+money(budget-total)+" left)" : " ("+money(total-budget)+" over budget)");
+}
+function showStep(step){
+  $("mealForm").classList.toggle("hidden",step!==1);
+  $("groceryStep").classList.toggle("hidden",step!==2);
+  $("mealDone").classList.toggle("hidden",step!==3);
+  ["dot1","dot2","dot3"].forEach((id,i)=>$(id).classList.toggle("active",i===step-1));
+}
+$("mealForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  budget = Number($("budget").value);
+  groceries = groceryBase.map(item=>({...item}));
+  renderGroceries();
+  showStep(2);
+  $("groceryStep").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("backToSurvey").addEventListener("click",()=>showStep(1));
+$("editList").addEventListener("click",()=>{
+  const name = prompt("What item would you like to add?");
+  if(name && name.trim()){groceries.push({name:name.trim(),qty:"1",price:1.50});renderGroceries();}
+});
+$("finishPlan").addEventListener("click",()=>{showStep(3);$("mealDone").scrollIntoView({behavior:"smooth"});});
+$("startAgain").addEventListener("click",()=>{showStep(1);$("mealForm").reset();});
+
+const alternatives = [
+  ["Frozen mixed vegetables","£1.25"],["Canned diced tomatoes","£1.00"],["Whole wheat pasta","£1.75"],["Fresh salmon","£6.50"],["Organic blueberries","£4.50"]
+];
+$("alternatives").innerHTML = alternatives.map(([name,price],i)=>`<div class="alternative"><span>${["🥕","🍅","🍝","🐟","🫐"][i]} ${name} <b>${price}</b></span><button type="button" data-alt="${i}">Add</button></div>`).join("");
+$("alternatives").addEventListener("click",event=>{
+  const index = event.target.dataset.alt;
+  if(index===undefined)return;
+  const [name,price] = alternatives[Number(index)];
+  groceries.push({name,qty:"1",price:Number(price.replace("£",""))});
+  renderGroceries();
+});
+
+$("mapSearch").addEventListener("click",()=>{
+  const place = $("placeSearch").value.trim();
+  if(!place){$("placeSearch").focus();return;}
+  window.open("https://www.google.com/maps/search/grocery+stores+near+"+encodeURIComponent(place),"_blank","noopener");
+});
+$("placeSearch").addEventListener("keydown",event=>{if(event.key==="Enter")$("mapSearch").click();});
+
+const plantTips = {
+  herbs:"Place herbs in a bright spot and harvest the tips regularly to encourage new growth.",
+  yellow:"Yellow leaves can be caused by overwatering, poor drainage or a lack of nutrients. Check the soil before watering again.",
+  watering:"Push a finger into the soil. If the top few centimetres feel dry, water slowly until excess drains from the pot.",
+  slugs:"Check plants in the evening, remove slugs by hand and protect young seedlings with suitable barriers."
+};
+$("plantTopic").addEventListener("change",event=>$("plantAnswer").textContent=plantTips[event.target.value]);

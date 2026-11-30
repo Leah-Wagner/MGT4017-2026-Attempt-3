@@ -1,15 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Cooking Cheap — eat healthier, shop cheaper, and grow greener."><title>Cooking Cheap</title><link rel="stylesheet" href="style.css">
-</head><body>
-<header class="header"><a class="logo" href="#home">Cooking Cheap <span>✦</span></a><button class="menu-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button><nav class="nav"><a href="#home">Home</a><a href="#about">About Us</a><a href="#planner">Meal Prepper</a><a href="#maps">Maps</a><a href="#garden">Gardening Center</a><a href="#reviews">Reviews</a></nav></header>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cooking Cheap helps you eat healthier, shop cheaper and grow greener.">
+  <title>Cooking Cheap | Eat Healthier, Shop Cheaper, Grow Greener</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home">Cooking Cheap</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#about">About Us</a><a href="#meal-prepper">Meal Prepper</a>
+    <a href="#maps">Maps</a><a href="#garden">Gardening Center</a><a href="#reviews">Reviews</a>
+  </nav>
+</header>
+
 <main>
-<section id="home" class="hero wrap"><div class="hero-copy"><p class="eyebrow">Good food. Good value. A greener life.</p><h1>Eat Healthier,<br>Shop Cheaper,<br>and Grow Greener</h1><p>Make your food budget go further with practical meal ideas, shopping lists, and simple gardening help.</p><a class="button dark" href="#planner">Start Now →</a></div><div class="hero-photos"><img class="main-photo" src="assets/hero-meal.jpg" alt="Prepared meal boxes"><img src="assets/hero-prep.jpg" alt="Meal prep vegetables"><img src="assets/hero-bowl.jpg" alt="Chicken and vegetable meal"></div></section>
-<section id="about" class="section wrap"><div class="intro"><small>OUR MISSION</small><h2>About Us</h2><p>Helping you eat well, save money, and feel confident growing your own food.</p></div><div class="about-grid"><article><h3>🛒 What is Cooking Cheap about?</h3><p>We help take the stress out of weekly shopping and making cooking easier, healthier, and more affordable. We can help you plan your next step.</p></article><article><h3>🌱 Growing your own food</h3><p>Learn beginner-friendly ways to grow herbs, vegetables, and other plants—even when you have limited space.</p><a class="inline-link" href="#garden">Explore our Gardening Center →</a></article></div><h3 class="center subheading">Meet Our Experts</h3><p class="center">Need some extra guidance? Meet the people who can help you.</p><div class="experts"><article class="expert"><img src="assets/gardening-expert.jpg" alt="Gardening specialist"><h3>🌿 Gardening Expert</h3><p>Ask questions, get advice or arrange a one-to-one session.</p><a class="button yellow small" href="#garden">Learn More</a><a class="button green small" href="#contact">Book a Meeting</a></article><article class="expert"><img src="assets/financial-expert.jpg" alt="Financial specialist"><h3>💰 Financial Specialist</h3><p>Get help with budgeting, managing money and making food affordable.</p><a class="button yellow small" href="#budget">Learn More</a><a class="button green small" href="#contact">Book a Meeting</a></article><article class="expert"><img src="assets/cooking-expert.jpg" alt="Cooking expert"><h3>👩‍🍳 Cooking Expert</h3><p>Discover new recipes, cooking tips and healthy meal ideas.</p><a class="button yellow small" href="#planner">Learn More</a><a class="button green small" href="#contact">Book a Meeting</a></article></div></section>
-<section id="planner" class="section planner-section"><div class="wrap"><div class="intro"><small>YOUR WEEK, MADE EASIER</small><h2>Meal Prepper</h2><p>Answer a few quick questions and we'll help plan affordable meals for your week!</p></div><div class="planner"><div class="steps"><span class="current" id="survey-step">1 Survey</span><span id="plan-step">2 Your Plan</span><span id="done-step">3 Done!</span></div><form id="meal-form"><div class="form-grid"><label class="field"><b>🗓️ 1. How much time do you have to cook each day?</b><select id="cook-time"><option>15–20 minutes</option><option selected>30 minutes</option><option>45 minutes</option><option>1 hour or more</option></select></label><label class="field"><b>💰 2. What is your budget for groceries?</b><input id="budget" type="number" min="1" value="25" required><small>Weekly budget (£)</small></label><label class="field"><b>🥕 3. What supplies do you already have?</b><input id="supplies" placeholder="e.g. rice, pasta, oil"><small>Separate items with commas</small></label><label class="field"><b>💡 4. What food ideas are you looking for?</b><select id="style"><option>Quick and easy</option><option>Vegetarian</option><option>High protein</option><option>Family meals</option><option>Comfort food</option></select></label><fieldset class="field"><legend><b>🍴 5. Which days do you want to cook?</b></legend><div class="days"><label><input type="checkbox" value="Mon" checked> Mon</label><label><input type="checkbox" value="Tue" checked> Tue</label><label><input type="checkbox" value="Wed" checked> Wed</label><label><input type="checkbox" value="Thu"> Thu</label><label><input type="checkbox" value="Fri"> Fri</label><label><input type="checkbox" value="Sat"> Sat</label><label><input type="checkbox" value="Sun"> Sun</label></div></fieldset><label class="field"><b>⚠️ 6. Any allergies or dietary needs?</b><input id="allergies" placeholder="e.g. dairy-free, nut allergy, none"></label><label class="field"><b>🌱 7. Grown ingredients to use this week?</b><select id="grown"><option>No</option><option>Yes — herbs</option><option>Yes — vegetables</option><option>Yes — both</option></select></label><div class="field submit-field"><button class="button green" type="submit">Get My Meal Plan →</button><small>A healthy, affordable week starts with a plan.</small></div></div></form><div id="results" hidden><div class="result-head"><h3 id="result-title">Your meal plan</h3><button id="edit" class="button yellow small">Edit answers</button></div><div id="meal-cards" class="meal-cards"></div><div class="groceries"><div class="result-head"><h3>🛒 Grocery List</h3><button id="print" class="button yellow small">Print list</button></div><ul id="grocery-items"></ul><p id="budget-note" class="budget-note"></p></div></div></div></div></section>
-<section id="maps" class="section wrap"><div class="intro"><small>SHOP CLOSE TO HOME</small><h2>Maps</h2><p>Choose where you want to shop. Enter a town or postcode to search for grocery stores.</p></div><div class="map-layout"><aside class="list-box"><h3>🛒 Your shopping list</h3><ul class="tick-list"><li><label><input type="checkbox"> Rolled oats <span>1 bag</span></label></li><li><label><input type="checkbox"> Brown rice <span>1 lb</span></label></li><li><label><input type="checkbox"> Chickpeas <span>2 cans</span></label></li><li><label><input type="checkbox"> Spinach <span>1 bunch</span></label></li><li><label><input type="checkbox"> Carrots <span>1 bag</span></label></li><li><label><input type="checkbox"> Eggs <span>1 dozen</span></label></li><li><label><input type="checkbox"> Bananas <span>6</span></label></li></ul><div class="total">Estimated total <strong>£14.80</strong></div><small>Budget-friendly week starts here.</small></aside><div class="map-panel"><form id="store-search"><input id="postcode" placeholder="Town or postcode" aria-label="Town or postcode"><button class="button green small">Find stores</button></form><img src="assets/map-preview.jpg" alt="Illustrative grocery map"><p id="map-message">Illustrative map with example store locations. Search to open nearby stores.</p></div></div></section>
-<section id="garden" class="section garden"><div class="wrap"><div class="intro"><small>GROW A LITTLE GREENER</small><h2>Gardening Center</h2><p>Explore how to grow food, care for your garden, or troubleshoot plant problems.</p></div><div class="garden-layout"><div class="accordion"><details><summary>Where can you get gardening supplies?</summary><p>Try local garden centres, hardware shops, community gardens, seed swaps, and online suppliers. Start with a pot, compost, and a few easy seeds or herbs.</p></details><details><summary>Common gardening problems people have</summary><p>Yellow leaves can be caused by watering issues, poor drainage, or lack of nutrients. Check the soil and light first, then change one thing at a time.</p></details><details><summary>Here's how you can start your gardening journey</summary><p>Start small: choose a sunny spot, beginner-friendly herbs, containers with drainage, and water when the top of the soil feels dry.</p></details><details><summary>Want help from a gardener? Book a meeting.</summary><p>Request a gardening advice session using our contact section.</p><a class="button green small" href="#contact">Book a Meeting</a></details></div><div class="plant-helper"><h3>🌱 Plant Helper</h3><p>Ask a starter plant-care question.</p><form id="plant-form"><textarea id="plant-question" placeholder="e.g. Why are my tomato leaves yellow?" required></textarea><button class="button green">Ask Plant Helper</button></form><div id="plant-answer" aria-live="polite">Hi! Ask about watering, sunlight, soil, or beginner plants.</div></div></div></div></section>
-<section id="reviews" class="section reviews"><div class="wrap"><div class="intro"><small>COMMUNITY FEEDBACK</small><h2>Reviews</h2><p>Small changes can make healthy eating and growing food feel more achievable.</p></div><div class="review-grid"><blockquote>“Meal planning made my weekly shop feel less stressful. I waste less food and have a plan.”<cite>— Meal planning user</cite></blockquote><blockquote>“I started with herbs in a windowsill. The gardening tips helped me get going.”<cite>— Beginner gardener</cite></blockquote><blockquote>“Simple budget ideas helped me think about meals before shopping.”<cite>— Budget-conscious shopper</cite></blockquote></div></div></section><section id="contact" class="contact wrap"><div><h2>Have a question or need extra help?</h2><p>Book a meeting with one of our specialists to plan your next step.</p></div><a class="button dark" href="mailto:replace-with-your-email@example.com?subject=Cooking%20Cheap%20meeting">Book a Meeting →</a></section>
-</main><footer class="footer"><a class="logo" href="#home">Cooking Cheap</a><p>Eat healthier. Shop cheaper. Grow greener.</p><div class="footer-links"><a href="#about">About</a><a href="#planner">Meal Prepper</a><a href="#maps">Maps</a><a href="#garden">Gardening</a></div><small>© <span id="year"></span> Cooking Cheap · Website prototype</small></footer><script src="script.js"></script></body></html>
+<section class="hero section" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow">Healthy choices. Happier budgets.</p>
+    <h1>Eat Healthier,<br>Shop Cheaper,<br>and Grow Greener</h1>
+    <p>Plan affordable meals, make smarter grocery choices and grow fresh ingredients at home.</p>
+    <a class="button button-outline" href="#meal-prepper">Start Now <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero-gallery">
+    <img class="hero-main" src="assets/meal-prep-main.jpg" alt="Four healthy meal-prep containers with rice, chicken and vegetables">
+    <img src="assets/meal-prep-boxes.jpg" alt="Colourful prepared vegetables and ingredients in containers">
+    <img src="assets/healthy-bowl.jpg" alt="Healthy chicken and vegetable meal in a glass container">
+  </div>
+  <span class="leaf leaf-one"></span><span class="leaf leaf-two"></span><span class="leaf leaf-three"></span>
+</section>
+
+<section class="section about-section" id="about">
+  <div class="section-heading"><p class="eyebrow">Our purpose</p><h2>About Us</h2>
+    <p>Cooking Cheap helps take the stress out of weekly shopping and cooking easier, healthier and more affordable.</p>
+  </div>
+  <div class="about-grid">
+    <article class="info-card"><h3>What is Cooking Cheap about?</h3><p>We help you plan what to eat, how much time you have to cook, and how to shop within your budget. Find affordable grocery options in your area, stay on budget and discover recipes suited to your skills.</p></article>
+    <article class="info-card"><h3>Growing your own food</h3><p>Need help getting started with gardening? Our Gardening Center can help you learn how to grow your own food and make the most of your garden.</p><a class="text-link" href="#garden">Explore our Gardening Center →</a></article>
+  </div>
+  <div class="section-heading compact"><h2>Meet Our Experts</h2><p>Have a question? Need some extra guidance? Meet the people who can help you.</p></div>
+  <div class="team-grid">
+    <article class="team-card"><img src="assets/gardening-expert.jpg" alt="Gardening expert in a greenhouse"><h3>🌿 Gardening Expert</h3><p>Ask questions, get advice or arrange a one-to-one session.</p><a class="small-button" href="#garden">Learn More</a></article>
+    <article class="team-card"><img src="assets/finance-expert.jpg" alt="Financial specialist"><h3>💰 Financial Specialist</h3><p>Get help with budgeting, managing money and more.</p><a class="small-button" href="#meal-prepper">Learn More</a></article>
+    <article class="team-card"><img src="assets/cooking-expert.jpg" alt="Cooking expert in a kitchen"><h3>👩‍🍳 Cooking Expert</h3><p>Discover new recipes, cooking tips and healthy meal ideas.</p><a class="small-button" href="#meal-prepper">Learn More</a></article>
+  </div>
+</section>
+
+<section class="section meal-section" id="meal-prepper">
+  <div class="section-heading"><p class="eyebrow">Plan your week</p><h2>Meal Prepper</h2><p>Answer a few quick questions and we'll help you plan affordable meals for your week!</p></div>
+  <div class="step-indicator"><span class="step-dot active" id="dot1">1&nbsp; Survey</span><i></i><span class="step-dot" id="dot2">2&nbsp; Your List</span><i></i><span class="step-dot" id="dot3">3&nbsp; Done!</span></div>
+
+  <form id="mealForm" class="survey-grid">
+    <label class="question-card"><strong>📅 1. How much time do you have to cook each day?</strong><div class="day-grid">
+      <span>Mon<select name="mon"><option>Any</option><option>15 min</option><option>30 min</option><option>1 hour</option></select></span>
+      <span>Tue<select name="tue"><option>Any</option><option>15 min</option><option>30 min</option><option>1 hour</option></select></span>
+      <span>Wed<select name="wed"><option>Any</option><option>15 min</option><option>30 min</option><option>1 hour</option></select></span>
+      <span>Thu<select name="thu"><option>Any</option><option>15 min</option><option>30 min</option><option>1 hour</option></select></span>
+      <span>Fri<select name="fri"><option>Any</option><option>15 min</option><option>30 min</option><option>1 hour</option></select></span>
+      <span>Sat<select name="sat"><option>Any</option><option>15 min</option><option>30 min</option><option>1 hour</option></select></span>
+      <span>Sun<select name="sun"><option>Any</option><option>15 min</option><option>30 min</option><option>1 hour</option></select></span>
+    </div></label>
+    <label class="question-card"><strong>👜 2. What is your budget for groceries?</strong><select name="budget" id="budget"><option value="25">£25</option><option value="35">£35</option><option value="50">£50</option><option value="65">£65</option><option value="80">£80</option></select></label>
+    <label class="question-card"><strong>🥫 3. What supplies do you already have and when do they expire?</strong><textarea name="supplies" placeholder="Tell us about your supplies..."></textarea><input type="date" name="expiry" aria-label="Expiry date (optional)"></label>
+    <label class="question-card"><strong>💡 4. What ideas for food are you looking for?</strong><select name="food"><option>Balanced and healthy</option><option>Vegetarian</option><option>High protein</option><option>Quick and easy</option><option>Family-friendly</option></select><input name="otherFood" placeholder="Or tell us more..."></label>
+    <fieldset class="question-card"><legend>🍴 5. Are there certain meals you want to have on a certain day?</legend><div class="check-row"><label><input type="checkbox" name="days" value="Mon"> Mon</label><label><input type="checkbox" name="days" value="Tue"> Tue</label><label><input type="checkbox" name="days" value="Wed"> Wed</label><label><input type="checkbox" name="days" value="Thu"> Thu</label><label><input type="checkbox" name="days" value="Fri"> Fri</label><label><input type="checkbox" name="days" value="Sat"> Sat</label><label><input type="checkbox" name="days" value="Sun"> Sun</label></div><input name="specificMeal" placeholder="Any specific meals? (optional)"></fieldset>
+    <label class="question-card"><strong>⚠️ 6. Does anyone have allergies that need to be known?</strong><select name="allergy"><option value="None">No allergies</option><option value="Dairy">Dairy</option><option value="Gluten">Gluten</option><option value="Nuts">Nuts</option><option value="Eggs">Eggs</option><option value="Other">Other / multiple</option></select><input name="allergyDetails" placeholder="Please list any allergies (optional)"></label>
+    <fieldset class="question-card"><legend>🌱 7. Have you grown any ingredients you want to use this week?</legend><div class="check-row"><label><input type="radio" name="grown" value="Yes"> Yes</label><label><input type="radio" name="grown" value="No" checked> No</label></div><input name="grownDetails" placeholder="If yes, what ingredients?"></fieldset>
+    <div class="form-action"><button class="button button-green" type="submit">Get My Meal Plan →</button><small>A healthy, affordable week of meals is just a click away!</small></div>
+  </form>
+
+  <div id="groceryStep" class="grocery-step hidden">
+    <div class="grocery-layout">
+      <article class="panel"><div class="panel-title"><h3>🛒 Your Grocery List</h3><button class="small-button" id="editList">Edit List</button></div>
+        <div class="grocery-row header"><span>Item</span><span>Quantity</span><span>Estimated cost</span><span></span></div>
+        <div id="groceryItems"></div><p class="total-line">Estimated Total: <strong id="totalCost">£0.00</strong></p>
+      </article>
+      <article class="panel"><h3>⭐ Suggested Alternatives</h3><p class="muted">Here are some great options you can choose from.</p><div id="alternatives"></div><p class="tip">💡 Tip: You can mix and match options to stay within your budget!</p></article>
+    </div>
+    <div class="budget-bar"><span id="budgetText">Your Budget: £25.00</span><span id="remainingText">Current Total: £0.00</span></div>
+    <div class="step-actions"><button class="button button-light" id="backToSurvey">← Back</button><button class="button button-green" id="finishPlan">Next Step →</button></div>
+  </div>
+  <div id="mealDone" class="done-card hidden"><h3>🎉 Your meal plan is ready!</h3><p>Your sample grocery list is prepared. You can go back to edit your answers or start again.</p><button class="button button-green" id="startAgain">Start Again</button></div>
+</section>
+
+<section class="section maps-section" id="maps">
+  <div class="section-heading"><p class="eyebrow">Shop locally</p><h2>Maps</h2><p>Your next step: choose where you want to shop!</p></div>
+  <div class="map-layout"><article class="panel shopping-list"><h3>🛒 Your shopping list</h3><label><input type="checkbox"> Rolled oats — 1 bag</label><label><input type="checkbox"> Brown rice — 1 lb</label><label><input type="checkbox"> Chickpeas — 2 cans</label><label><input type="checkbox"> Spinach — 1 bunch</label><label><input type="checkbox"> Carrots — 1 bag</label><label><input type="checkbox"> Eggs — 1 dozen</label><label><input type="checkbox"> Bananas — 6</label><p class="total-line">Estimated total: <strong>£18.40</strong></p></article>
+    <article class="map-panel"><div class="map-search"><input id="placeSearch" placeholder="Find grocery stores near you" aria-label="Town or postcode"><button class="button button-green" id="mapSearch">Search</button></div><div class="map-placeholder"><div class="map-road road-a"></div><div class="map-road road-b"></div><span class="map-pin pin-a">🛒<b>Green Basket Market</b></span><span class="map-pin pin-b">🛍️<b>Value Grocer</b></span><span class="map-pin pin-c">🌳<b>Fresh Corner Co-op</b></span><p>Illustrative shopping map · search opens real map results</p></div></article>
+  </div>
+</section>
+
+<section class="section garden-section" id="garden">
+  <div class="section-heading"><p class="eyebrow">Grow a little greener</p><h2>Gardening Center</h2><p>Learn how to grow food, solve common plant problems and bring home-grown ingredients into your meals.</p></div>
+  <div class="garden-grid"><div class="garden-questions">
+    <details><summary>Where can you get gardening supplies?</summary><p>Try local garden centres, community gardens, hardware shops or seed swaps. Start with compost, a small pot, seeds and a watering can.</p></details>
+    <details><summary>Common gardening problems people have</summary><p>Yellow leaves can mean overwatering or poor drainage. Wilting can mean the plant needs water or shade. Check the soil before watering.</p></details>
+    <details><summary>Here's how you can start your gardening journey</summary><p>Choose an easy crop such as herbs, lettuce or spring onions. Use a sunny spot, water consistently and harvest a little at a time.</p></details>
+    <details><summary>Want help from a gardener? Click here to book a meeting.</summary><p>Use the contact link below to arrange a conversation with a gardening adviser.</p><a class="text-link" href="mailto:hello@cookingcheap.example?subject=Gardening%20advice">Contact the team →</a></details>
+  </div><div class="plant-helper"><h3>🌱 Ask the Plant Helper</h3><p>Choose a topic to see a quick starting tip.</p><select id="plantTopic"><option value="herbs">Growing herbs</option><option value="yellow">Yellow leaves</option><option value="watering">Watering plants</option><option value="slugs">Slugs and pests</option></select><div id="plantAnswer" class="helper-answer">Place herbs in a bright spot and harvest the tips regularly to encourage new growth.</div></div></div>
+</section>
+
+<section class="section reviews-section" id="reviews">
+  <div class="section-heading"><p class="eyebrow">Community feedback</p><h2>Reviews</h2><p>Small changes can make healthy eating more affordable.</p></div>
+  <div class="review-grid"><blockquote>“The meal planner helped me think ahead and make better use of my weekly budget.”<cite>— Cooking Cheap visitor</cite></blockquote><blockquote>“I liked having simple ideas for growing herbs and vegetables at home.”<cite>— Gardening Center visitor</cite></blockquote><blockquote>“The grocery list made it easier to organise what I needed before shopping.”<cite>— Meal Prepper visitor</cite></blockquote></div>
+</section>
+</main>
+<footer class="footer"><a class="brand" href="#home">Cooking Cheap</a><p>Eat healthier • Shop cheaper • Grow greener</p><a href="mailto:hello@cookingcheap.example">Contact us</a><small>© <span id="year"></span> Cooking Cheap. Replace the sample contact email before publishing.</small></footer>
+</body>
+</html>
